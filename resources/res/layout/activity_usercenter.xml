@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.common.utils.mark.home.UserCenterRootView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.open.leanback.widget.VerticalGridView
+        android:id="@+id/mTabRecyclerview"
+        android:background="@color/color_000000"
+        android:paddingTop="54px"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_width="422px"
+        android:layout_height="match_parent"
+        app:focusOutEnd="true"/>
+    <View
+        android:background="@color/color_4affffff"
+        android:layout_width="1px"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="422px"/>
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/mViewPager"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_width="1498px"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="423px"/>
+</com.common.utils.mark.home.UserCenterRootView>

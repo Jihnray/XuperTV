@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/mColumnHorizonItem"
+    android:layout_width="266dp"
+    android:layout_height="192dp">
+    <com.vod.view.RadiusImageView
+        android:id="@+id/mIvPoster"
+        android:layout_width="266dp"
+        android:layout_height="155dp"
+        android:scaleType="fitXY"/>
+    <TextView
+        android:textSize="19sp"
+        android:textColor="@color/color_font_main"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:id="@+id/mTvName"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_width="match_parent"
+        android:layout_height="37dp"
+        android:singleLine="true"
+        android:includeFontPadding="false"
+        android:marqueeRepeatLimit="marquee_forever"/>
+</LinearLayout>

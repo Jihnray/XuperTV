@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.vod.view.FocusFirstFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingTop="12dp"
+    android:clipToPadding="false"
+    android:layout_width="1112dp"
+    android:layout_height="520dp">
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend01"
+        android:tag="focus first"
+        android:layout_width="554dp"
+        android:layout_height="356dp"/>
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend02"
+        android:layout_width="554dp"
+        android:layout_height="356dp"
+        android:layout_marginLeft="558dp"/>
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend03"
+        android:layout_width="275dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="360dp"/>
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend04"
+        android:layout_width="275dp"
+        android:layout_height="160dp"
+        android:layout_marginLeft="278dp"
+        android:layout_marginTop="360dp"/>
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend05"
+        android:layout_width="275dp"
+        android:layout_height="160dp"
+        android:layout_marginLeft="557dp"
+        android:layout_marginTop="360dp"/>
+    <com.vod.view.PosterView
+        android:id="@+id/mRecommend06"
+        android:layout_width="275dp"
+        android:layout_height="160dp"
+        android:layout_marginLeft="836dp"
+        android:layout_marginTop="360dp"/>
+</com.vod.view.FocusFirstFrameLayout>

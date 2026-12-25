@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.zhy.autolayout.AutoLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@drawable/bg_item_member_center_tab"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="36px"
+        android:textColor="@color/color_person_tab"
+        android:id="@+id/mTvTab"
+        android:paddingLeft="28px"
+        android:paddingTop="12px"
+        android:paddingRight="28px"
+        android:paddingBottom="12px"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <View
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/mViewLine"
+        android:background="@drawable/bg_person_tab_line"
+        android:layout_width="110px"
+        android:layout_height="3px"/>
+</com.zhy.autolayout.AutoLinearLayout>

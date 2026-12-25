@@ -1,0 +1,43 @@
+package com.google.android.gms.internal.measurement;
+
+import com.bytedance.boost_multidex.BuildConfig;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes.dex */
+public final class u4 extends f9 implements ma {
+    private static final u4 zza;
+    private int zze;
+    private String zzf = BuildConfig.FLAVOR;
+    private String zzg = BuildConfig.FLAVOR;
+    private i4 zzh;
+
+    static {
+        u4 u4Var = new u4();
+        zza = u4Var;
+        f9.s(u4.class, u4Var);
+    }
+
+    @Override // com.google.android.gms.internal.measurement.f9
+    protected final Object w(int i, Object obj, Object obj2) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return f9.q(zza, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ဉ\u0002", new Object[]{"zze", "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new u4();
+        }
+        f4 f4Var = null;
+        if (i2 == 4) {
+            return new t4(f4Var);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zza;
+    }
+
+    private u4() {
+    }
+}

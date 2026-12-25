@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.zhy.autolayout.AutoLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_item_person_menu"
+    android:paddingLeft="32px"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="366px"
+    android:layout_height="96px"
+    android:layout_marginLeft="44px"
+    android:paddingEnd="32px">
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/mIvMenu"
+        android:layout_width="48px"
+        android:layout_height="48px"/>
+    <TextView
+        android:textSize="32px"
+        android:textColor="@color/color_person_tab"
+        android:ellipsize="marquee"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/mTvMenu"
+        android:duplicateParentState="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16px"
+        android:singleLine="true"/>
+</com.zhy.autolayout.AutoLinearLayout>

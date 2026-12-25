@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.zhy.autolayout.AutoRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:background="@drawable/selector_vod_item_subtitle_and_audio_bg"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="255px"
+    android:layout_height="74px"
+    android:layout_marginRight="28px">
+    <TextView
+        android:textSize="28px"
+        android:textColor="@color/color_ffffff"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:id="@+id/mSubTitleText"
+        android:paddingLeft="20px"
+        android:paddingRight="20px"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:layout_centerInParent="true"/>
+    <ImageView
+        android:id="@+id/mChooseImg"
+        android:visibility="visible"
+        android:duplicateParentState="true"
+        android:layout_width="30px"
+        android:layout_height="30px"
+        android:src="@drawable/selector_audio_and_subtitle_select"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="14px"/>
+</com.zhy.autolayout.AutoRelativeLayout>

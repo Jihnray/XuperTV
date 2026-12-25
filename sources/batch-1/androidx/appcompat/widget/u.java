@@ -1,0 +1,109 @@
+package androidx.appcompat.widget;
+
+import android.R;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Shader;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ClipDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.graphics.drawable.shapes.Shape;
+import android.util.AttributeSet;
+import android.widget.ProgressBar;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes.dex */
+class u {
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    private static final int[] f994c = {R.attr.indeterminateDrawable, R.attr.progressDrawable};
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final ProgressBar f995a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private Bitmap f996b;
+
+    private Shape a() {
+        return new RoundRectShape(new float[]{5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f}, null, null);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    private Drawable d(Drawable drawable, boolean z2) {
+        if (drawable instanceof q.z) {
+            q.z zVar = (q.z) drawable;
+            Drawable drawableB = zVar.b();
+            if (drawableB != null) {
+                zVar.a(d(drawableB, z2));
+            }
+        } else {
+            if (drawable instanceof LayerDrawable) {
+                LayerDrawable layerDrawable = (LayerDrawable) drawable;
+                int numberOfLayers = layerDrawable.getNumberOfLayers();
+                Drawable[] drawableArr = new Drawable[numberOfLayers];
+                for (int i = 0; i < numberOfLayers; i++) {
+                    int id = layerDrawable.getId(i);
+                    drawableArr[i] = d(layerDrawable.getDrawable(i), id == 16908301 || id == 16908303);
+                }
+                LayerDrawable layerDrawable2 = new LayerDrawable(drawableArr);
+                for (int i2 = 0; i2 < numberOfLayers; i2++) {
+                    layerDrawable2.setId(i2, layerDrawable.getId(i2));
+                }
+                return layerDrawable2;
+            }
+            if (drawable instanceof BitmapDrawable) {
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
+                Bitmap bitmap = bitmapDrawable.getBitmap();
+                if (this.f996b == null) {
+                    this.f996b = bitmap;
+                }
+                ShapeDrawable shapeDrawable = new ShapeDrawable(a());
+                shapeDrawable.getPaint().setShader(new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.CLAMP));
+                shapeDrawable.getPaint().setColorFilter(bitmapDrawable.getPaint().getColorFilter());
+                return z2 ? new ClipDrawable(shapeDrawable, 3, 1) : shapeDrawable;
+            }
+        }
+        return drawable;
+    }
+
+    private Drawable e(Drawable drawable) {
+        if (!(drawable instanceof AnimationDrawable)) {
+            return drawable;
+        }
+        AnimationDrawable animationDrawable = (AnimationDrawable) drawable;
+        int numberOfFrames = animationDrawable.getNumberOfFrames();
+        AnimationDrawable animationDrawable2 = new AnimationDrawable();
+        animationDrawable2.setOneShot(animationDrawable.isOneShot());
+        for (int i = 0; i < numberOfFrames; i++) {
+            Drawable drawableD = d(animationDrawable.getFrame(i), true);
+            drawableD.setLevel(10000);
+            animationDrawable2.addFrame(drawableD, animationDrawable.getDuration(i));
+        }
+        animationDrawable2.setLevel(10000);
+        return animationDrawable2;
+    }
+
+    Bitmap b() {
+        return this.f996b;
+    }
+
+    void c(AttributeSet attributeSet, int i) {
+        s2 s2VarU = s2.u(this.f995a.getContext(), attributeSet, f994c, i, 0);
+        Drawable drawableG = s2VarU.g(0);
+        if (drawableG != null) {
+            this.f995a.setIndeterminateDrawable(e(drawableG));
+        }
+        Drawable drawableG2 = s2VarU.g(1);
+        if (drawableG2 != null) {
+            this.f995a.setProgressDrawable(d(drawableG2, false));
+        }
+        s2VarU.v();
+    }
+
+    u(ProgressBar progressBar) {
+        this.f995a = progressBar;
+    }
+}

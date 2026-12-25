@@ -1,0 +1,39 @@
+package com.raizlabs.android.dbflow.sql.queriable;
+
+import com.raizlabs.android.dbflow.config.FlowManager;
+import com.raizlabs.android.dbflow.sql.language.BaseModelQueriable;
+import com.raizlabs.android.dbflow.structure.BaseModel;
+import com.raizlabs.android.dbflow.structure.database.DatabaseWrapper;
+import com.raizlabs.android.dbflow.structure.database.FlowCursor;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes2.dex */
+public class StringQuery<TModel> extends BaseModelQueriable<TModel> {
+    private String[] args;
+    private final String query;
+
+    public FlowCursor query() {
+        return query(FlowManager.getDatabaseForTable(getTable()).getWritableDatabase());
+    }
+
+    public BaseModel.Action getPrimaryAction() {
+        return BaseModel.Action.CHANGE;
+    }
+
+    public String getQuery() {
+        return this.query;
+    }
+
+    public FlowCursor query(DatabaseWrapper databaseWrapper) {
+        return databaseWrapper.rawQuery(this.query, this.args);
+    }
+
+    public StringQuery<TModel> setSelectionArgs(String[] strArr) {
+        this.args = strArr;
+        return this;
+    }
+
+    public StringQuery(Class<TModel> cls, String str) {
+        super(cls);
+        this.query = str;
+    }
+}

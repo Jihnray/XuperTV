@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.common.utils.mark.home.FreeRooView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.open.leanback.widget.VerticalGridView
+        android:id="@+id/mRecyclerFreeArea"
+        android:paddingTop="13dp"
+        android:paddingBottom="67dp"
+        android:focusable="false"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:descendantFocusability="afterDescendants"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="120dp"/>
+    <com.module.view.LoadingView
+        android:layout_gravity="center"
+        android:id="@+id/mLoadingView"
+        android:visibility="gone"
+        android:layout_width="100dp"
+        android:layout_height="100dp"/>
+</com.common.utils.mark.home.FreeRooView>

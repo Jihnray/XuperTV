@@ -1,0 +1,21 @@
+package io.appmetrica.analytics.impl;
+
+import io.appmetrica.analytics.DeferredDeeplinkListener;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes2.dex */
+public final class b1 implements Runnable {
+    public final /* synthetic */ DeferredDeeplinkListener a;
+    public final /* synthetic */ C0147u1 b;
+
+    public b1(C0147u1 c0147u1, DeferredDeeplinkListener deferredDeeplinkListener) {
+        this.b = c0147u1;
+        this.a = deferredDeeplinkListener;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.b.a.getClass();
+        C0241y0 c0241y0 = C0241y0.e;
+        c0241y0.f().a(this.a);
+    }
+}

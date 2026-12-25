@@ -1,0 +1,100 @@
+package io.reactivex.internal.operators.flowable;
+
+import cf.d;
+import io.reactivex.Flowable;
+import io.reactivex.FlowableSubscriber;
+import io.reactivex.Single;
+import io.reactivex.SingleObserver;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.exceptions.Exceptions;
+import io.reactivex.functions.Predicate;
+import io.reactivex.internal.fuseable.FuseToFlowable;
+import io.reactivex.internal.subscriptions.SubscriptionHelper;
+import io.reactivex.plugins.RxJavaPlugins;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes2.dex */
+public final class FlowableAnySingle<T> extends Single<Boolean> implements FuseToFlowable<Boolean> {
+    final Predicate<? super T> predicate;
+    final Flowable<T> source;
+
+    static final class AnySubscriber<T> implements FlowableSubscriber<T>, Disposable {
+        boolean done;
+        final SingleObserver<? super Boolean> downstream;
+        final Predicate<? super T> predicate;
+        d upstream;
+
+        public void dispose() {
+            this.upstream.cancel();
+            this.upstream = SubscriptionHelper.CANCELLED;
+        }
+
+        public boolean isDisposed() {
+            return this.upstream == SubscriptionHelper.CANCELLED;
+        }
+
+        public void onComplete() {
+            if (this.done) {
+                return;
+            }
+            this.done = true;
+            this.upstream = SubscriptionHelper.CANCELLED;
+            this.downstream.onSuccess(Boolean.FALSE);
+        }
+
+        public void onError(Throwable th) {
+            if (this.done) {
+                RxJavaPlugins.onError(th);
+                return;
+            }
+            this.done = true;
+            this.upstream = SubscriptionHelper.CANCELLED;
+            this.downstream.onError(th);
+        }
+
+        public void onNext(T t) {
+            if (this.done) {
+                return;
+            }
+            try {
+                if (this.predicate.test(t)) {
+                    this.done = true;
+                    this.upstream.cancel();
+                    this.upstream = SubscriptionHelper.CANCELLED;
+                    this.downstream.onSuccess(Boolean.TRUE);
+                }
+            } catch (Throwable th) {
+                Exceptions.throwIfFatal(th);
+                this.upstream.cancel();
+                this.upstream = SubscriptionHelper.CANCELLED;
+                onError(th);
+            }
+        }
+
+        public void onSubscribe(d dVar) {
+            if (SubscriptionHelper.validate(this.upstream, dVar)) {
+                this.upstream = dVar;
+                this.downstream.onSubscribe(this);
+                dVar.request(Long.MAX_VALUE);
+            }
+        }
+
+        AnySubscriber(SingleObserver<? super Boolean> singleObserver, Predicate<? super T> predicate) {
+            this.downstream = singleObserver;
+            this.predicate = predicate;
+        }
+    }
+
+    @Override // io.reactivex.internal.fuseable.FuseToFlowable
+    public Flowable<Boolean> fuseToFlowable() {
+        return RxJavaPlugins.onAssembly(new FlowableAny(this.source, this.predicate));
+    }
+
+    protected void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
+        this.source.subscribe(new AnySubscriber(singleObserver, this.predicate));
+    }
+
+    public FlowableAnySingle(Flowable<T> flowable, Predicate<? super T> predicate) {
+        this.source = flowable;
+        this.predicate = predicate;
+    }
+}

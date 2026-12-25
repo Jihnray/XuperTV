@@ -1,0 +1,69 @@
+package io.reactivex.internal.operators.maybe;
+
+import io.reactivex.Completable;
+import io.reactivex.CompletableObserver;
+import io.reactivex.Maybe;
+import io.reactivex.MaybeObserver;
+import io.reactivex.MaybeSource;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.internal.disposables.DisposableHelper;
+import io.reactivex.internal.fuseable.FuseToMaybe;
+import io.reactivex.plugins.RxJavaPlugins;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes2.dex */
+public final class MaybeIgnoreElementCompletable<T> extends Completable implements FuseToMaybe<T> {
+    final MaybeSource<T> source;
+
+    static final class IgnoreMaybeObserver<T> implements MaybeObserver<T>, Disposable {
+        final CompletableObserver downstream;
+        Disposable upstream;
+
+        public void dispose() {
+            this.upstream.dispose();
+            this.upstream = DisposableHelper.DISPOSED;
+        }
+
+        public boolean isDisposed() {
+            return this.upstream.isDisposed();
+        }
+
+        public void onComplete() {
+            this.upstream = DisposableHelper.DISPOSED;
+            this.downstream.onComplete();
+        }
+
+        public void onError(Throwable th) {
+            this.upstream = DisposableHelper.DISPOSED;
+            this.downstream.onError(th);
+        }
+
+        public void onSubscribe(Disposable disposable) {
+            if (DisposableHelper.validate(this.upstream, disposable)) {
+                this.upstream = disposable;
+                this.downstream.onSubscribe(this);
+            }
+        }
+
+        public void onSuccess(T t) {
+            this.upstream = DisposableHelper.DISPOSED;
+            this.downstream.onComplete();
+        }
+
+        IgnoreMaybeObserver(CompletableObserver completableObserver) {
+            this.downstream = completableObserver;
+        }
+    }
+
+    @Override // io.reactivex.internal.fuseable.FuseToMaybe
+    public Maybe<T> fuseToMaybe() {
+        return RxJavaPlugins.onAssembly(new MaybeIgnoreElement(this.source));
+    }
+
+    protected void subscribeActual(CompletableObserver completableObserver) {
+        this.source.subscribe(new IgnoreMaybeObserver(completableObserver));
+    }
+
+    public MaybeIgnoreElementCompletable(MaybeSource<T> maybeSource) {
+        this.source = maybeSource;
+    }
+}

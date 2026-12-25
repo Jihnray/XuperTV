@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/color_main"
+                android:endColor="@color/color_6442EC"
+                android:angle="0"/>
+        </shape>
+    </item>
+    <item
+        android:state_focused="false"
+        android:state_hovered="true">
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/color_main"
+                android:endColor="@color/color_6442EC"
+                android:angle="0"/>
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent"/>
+</selector>

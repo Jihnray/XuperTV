@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <padding
+                android:left="4px"
+                android:top="4px"
+                android:right="4px"
+                android:bottom="4px"/>
+            <stroke
+                android:width="3px"
+                android:color="@color/color_main"/>
+        </shape>
+    </item>
+    <item
+        android:state_focused="false"
+        android:state_hovered="true">
+        <shape>
+            <padding
+                android:left="4px"
+                android:top="4px"
+                android:right="4px"
+                android:bottom="4px"/>
+            <stroke
+                android:width="3px"
+                android:color="@color/color_main"/>
+        </shape>
+    </item>
+    <item android:drawable="@color/transparent"/>
+</selector>

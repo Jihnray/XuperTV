@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:clipChildren="false"
+    android:layout_width="match_parent"
+    android:layout_height="256dp">
+    <TextView
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_font_main"
+        android:gravity="center"
+        android:id="@+id/mHorizonTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="54dp"
+        android:layout_marginTop="10dp"
+        android:includeFontPadding="false"/>
+    <com.open.leanback.widget.HorizontalGridView
+        android:id="@+id/mHorizonList"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="192dp"
+        android:horizontalSpacing="15dp"
+        app:focusOutEnd="false"
+        app:focusOutFront="true"
+        app:focusOutSideEnd="true"
+        app:focusOutSideStart="true"/>
+</LinearLayout>

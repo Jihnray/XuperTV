@@ -1,0 +1,13 @@
+package com.component;
+
+/* JADX INFO: loaded from: /data/user/0/com.apktools.app.decompile/cache/managed/decompile/jadx-temp/session-0/classes.dex */
+public final class R$array {
+    public static final int code = 2130903040;
+    public static final int email_list = 2130903041;
+    public static final int meaning_words = 2130903042;
+    public static final int nation = 2130903043;
+    public static final int play_setting_play_ratio = 2130903046;
+
+    private R$array() {
+    }
+}

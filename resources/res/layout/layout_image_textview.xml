@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.zhy.autolayout.AutoLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:background="@mipmap/bg_dialog_edit"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/mImageIcon"
+        android:layout_width="68px"
+        android:layout_height="match_parent"
+        android:src="@drawable/icon_nation_add"
+        android:scaleType="center"/>
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:layout_width="1px"
+        android:layout_height="38px"
+        android:src="@color/color_5c6066"/>
+    <TextView
+        android:textSize="28px"
+        android:textColor="@color/color_ffffff"
+        android:gravity="center"
+        android:id="@+id/mText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="21px"
+        android:text="55"/>
+</com.zhy.autolayout.AutoLinearLayout>
